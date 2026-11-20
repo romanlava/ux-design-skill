@@ -22,6 +22,19 @@ The single most-reused component here, and where most consistency debt lives.
       every row; whitespace and alignment do the grouping before borders and fills do; decoration never competes
       with the numbers. (Judgment, not law — e.g. row striping genuinely helps very wide tables.)
 
+## 1a. Work queues & record cards
+The daily operator surfaces. Measure them, don't only judge them — method, budgets and failure catalogue in
+`next-step-and-noise.md`.
+- [ ] The work list opens on **what needs action** (e.g. "due today"), not "All"; ≤4 tiles above the first row;
+      each row says what to do and carries one button.
+- [ ] The record card leads with a **next-step strip** (reason, a question about a fact, 2–5 answers, one
+      primary, a consequence line); reference is quiet in a side column; one "Details" disclosure.
+- [ ] Queue row, card strip, tasks and counters read **one next-step rule** — they never disagree.
+- [ ] **One door per action**: the same person or object is not prompted from several blocks, tasks and messages.
+- [ ] One real-world event (a call, a visit) is **one save**, not two or three.
+- [ ] After saving, the **next record** opens ("Next: <name>"); an empty queue says when the next item is due.
+- [ ] A failed send or sync never looks like success; no raw provider errors on screen.
+
 ## 2. Search, filters & saved views
 - [ ] Search has scope clarity (what's being searched), suggestions/history, and a clear empty result.
 - [ ] Filter state is **URL-shareable** and survives refresh and back.

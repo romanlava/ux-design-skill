@@ -31,13 +31,15 @@ to make the *sequence and the transitions* visible, not to produce a pretty diag
 
 ## 3. Walk the journey (cognitive walkthrough)
 At **each step**, ask the four questions — this is the core evaluative act:
-1. **Will the user know what to do here?** Is the next action toward their goal obvious, or do they have to
-   figure out the system?
+1. **Will the user know what to do here?** Is the next action toward their goal obvious — one action, with a
+   reason — or do they have to figure out the system?
 2. **Will they see how to do it?** Is the control to take that action findable, or buried/ambiguous?
 3. **Will they understand what happened?** Does the feedback confirm they moved *closer to the goal* (not just
    "saved")?
 4. **Did this step earn its place?** Does it move the user measurably toward the goal, or is it busywork the
-   system imposed? If you can't justify a step by the user's goal, that's a finding.
+   system imposed? If you can't justify a step by the user's goal, that's a finding. Ask too: *what does this step
+   ask that the system could have computed?* A decision or a typed value the system could derive costs every
+   user, every time (Tesler).
 
 A "no" at any step is usually a bigger problem than any single-screen heuristic violation, because it stalls the
 whole journey.
@@ -47,7 +49,8 @@ layer, `psychology.md` §F). So evaluate the whole sequence emotionally:
 - **The end and the peak (peak-end rule).** People judge the experience by its most intense moment and its last
   moment. Find the journey's emotional peak and its ending — does the final step deliver a real "you did it"
   (clear success, confirmation, what's next), or does it fizzle, dump the user back to a list, or end on a janky
-  step? A weak ending taints an otherwise good journey; fix it before any mid-journey nit.
+  step? For people who process items one after another, the ending of each unit is "Next: <item>", not a return
+  to the list. A weak ending taints an otherwise good journey; fix it before any mid-journey nit.
 - **Momentum (Zeigarnik & goal-gradient).** Does the journey sustain the pull to finish — visible progress,
   step-of-N, saved state so a return is easy, a goal that feels near? Or does it let the user stall with no sense
   of progress or reason to continue? (Honestly — see the ethical test; momentum must serve the user's goal, not
@@ -70,11 +73,16 @@ These live in the seams between screens. Hunt them explicitly:
 - **Orphaned / trap states** — you can reach a state with no way back into the flow, or get stuck mid-journey
   with no exit but completion.
 - **Unclear next step** — a screen that's fine in isolation but doesn't tell the user where to go next toward the
-  goal; the journey loses its thread.
+  goal, or offers several competing next steps; the journey loses its thread.
 - **The goal-completion gap** — the system lets the user do many things but never actually closes the loop on
   the original intent. They can analyze, score, and tweak forever, but were they ever taken to *applied with a
   strong resume*? If the journey has no clear "you achieved what you came for," that's the most important finding
   on the page.
+
+**Operator flows add their own seam failures** — many doors to one action, one real event split into several
+saves, a failure that looks like success, a wrong default, a choice far from its button, the data dump, "All" by
+default, back to the list after save. They, with the per-step metrics that make them measurable, are in
+`next-step-and-noise.md` §4 and §7; hunt them whenever the journey is an operator's daily work.
 
 ## 5. Funnel & drop-off thinking
 Even without analytics, predict where users fall out, and treat those steps as high-priority:

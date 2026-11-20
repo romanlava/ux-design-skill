@@ -19,6 +19,8 @@ references/
   psychology.md                   ← the psychology layer (Kahneman, biases, ethics)
   universal-flows.md              ← auth, forms, onboarding — the universal three
   build-playbook.md               ← build-mode workflow detail
+  next-step-and-noise.md          ← operator screens: one next step, no noise — anatomy,
+                                     per-step metrics, budgets, audit procedure, failure catalogue
   archetype-crm-saas.md           ← archetype packs: product-specific surfaces
   archetype-content-seo.md
   archetype-mobile-consumer.md
@@ -67,3 +69,17 @@ happen to be installed, it uses them; where they aren't, it does the work itself
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Changelog
+
+- **2026-11-19 — next-step and noise method.** New `references/next-step-and-noise.md` for
+  task-oriented operator screens (record cards, work queues, field and portal task flows):
+  "fewer screens, no noise, always one clear next step" as a screen anatomy (next-step strip,
+  one next-step rule), per-step metrics with a KLM time estimate, budgets for desktop working
+  screens, overview screens and phones, a ten-step audit procedure and an operator failure
+  catalogue. Hooks in `SKILL.md` (reasoning gate, lenses 1/8, journey walk, synthesis, report,
+  build IA, CRM router row, quality bar) and in `journey-evaluation.md`, `audit-method.md`,
+  `heuristics.md`, `build-playbook.md`, `universal-flows.md`, `archetype-crm-saas.md`. Changed guidance: submit
+  buttons stay enabled and locate the missing field on press (disable only genuinely
+  unavailable actions, with the reason); pre-filled values are shown for confirmation;
+  for operators, fixes rank by (errors × frequency) / effort and decisions outweigh clicks.

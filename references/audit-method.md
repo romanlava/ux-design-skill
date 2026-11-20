@@ -114,6 +114,9 @@ Severity alone isn't priority. Weight it by **reach** — how many users hit it 
 - A *minor* issue on the screen every user sees on every visit can outrank a *major* one in a rarely-used corner.
 - Order the fix list by `severity × reach`, and within ties, by effort (cheap wins first).
 - Be explicit about reach assumptions when you don't have analytics ("assuming this is the main dashboard…").
+- For operator work, reach is **frequency**: a flow done 80 times a day multiplies every extra decision. Rank fixes
+  by (errors × frequency) / effort, and prefer removing a decision or typed field over removing a click — click
+  count alone does not predict success (`next-step-and-noise.md` P8).
 
 ## 5. Finding format
 Each finding, whether in prose or a table, carries all of:
@@ -142,6 +145,11 @@ Use this structure. Keep the executive summary skimmable; put the depth in the f
 ## Overall health
 [2–4 sentences: the headline. Does the product get the user to their goal? Where does the journey break down?
 One number if useful — e.g. "3 blockers, 7 major."]
+
+## Flow metrics (operator flows; omit otherwise)
+Per step, before → after (or → mockup): screens, clicks, decisions, typed fields (derivable), numbers / words
+on the first screen, choice-to-action distance, next step visible, KLM seconds — each number with its evidence
+(screenshot or file:line), and the budget column used (`next-step-and-noise.md` §4–§5).
 
 ## Journey-level findings (do these first)
 The cross-screen and goal-completion issues — broken handoffs, lost context, dead ends, redundant steps, the

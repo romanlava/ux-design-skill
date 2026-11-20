@@ -29,7 +29,10 @@ no error handling, and a flow that dead-ends.
 ## 2. Job & flow first
 Write it in one line before drawing: *[user] wants to [job] so they can [outcome].* Then list the happy-path
 flow as concrete steps. If you can't write the steps, you don't understand the task well enough to design it.
-Name the 2–3 things that must be effortless; everything else is secondary.
+Name the 2–3 things that must be effortless; everything else is secondary. Name the **frequency** too: a rare
+or branching task earns a guided wizard; a task people repeat daily earns one decision panel per step (the
+question, the facts needed to answer it, the result, one button) — the unit is one decision, not one field.
+Count the planned flow (`next-step-and-noise.md` §4) before building it.
 
 ## 3. Design every state
 For each screen, define all six states up front (see lens 11 in `heuristics.md`):
@@ -45,8 +48,14 @@ production on day one.
 
 ## 4. Information architecture
 - Group and label by the user's mental model and vocabulary, not the data model.
-- Every screen has one obvious primary action; secondary actions are visibly subordinate.
-- No dead ends — every screen offers a clear next step or way back.
+- Every screen has one obvious primary action; secondary actions are visibly subordinate. On a working screen,
+  that action lives in a **next-step strip** — reason, a question about a fact, 2–5 answers, one primary, a
+  consequence line — and the step is computed by **one rule** that every surface (queue row, card, task,
+  counter) reads, so they never disagree (`next-step-and-noise.md` §3).
+- Reference information stays visible but quiet by size and place; only methodology, history and full tables go
+  behind one disclosure per area. Keep the first screen within its budget (§5 there).
+- No dead ends — every screen offers a clear next step or way back; after an item is processed, the next item
+  opens ("Next: <name>"), with a visible way back to the list.
 - Navigation labels match destination titles; current location is always marked.
 - Depth over breadth only when it matches how users think; prefer flat, scannable structures for frequent tasks.
 
@@ -55,13 +64,16 @@ Forms are where good intentions go to die. (Authentication, forms, and onboardin
 recur in almost every app — `references/universal-flows.md` covers all three as both build and audit surfaces;
 design them deliberately.) Defaults that move the needle:
 - **Fewest fields possible**; ask only for what's needed now; defer the rest.
-- **Smart defaults** and remembered values; pre-fill what you can infer.
+- **Smart defaults** and remembered values; pre-fill what you can infer — shown for confirmation with a
+  "Change", never recorded silently. Compute what is derivable (status, codes, amounts, dates) instead of asking.
 - **Inline validation** on blur, not only on submit; validate format forgivingly (accept "+1 (555) 123-4567"
   and normalize it yourself).
 - **Never lose input** — preserve on error, on back, on accidental navigation.
 - **Clear labels above fields** (not placeholder-as-label, which vanishes on focus).
 - **Match input type to data** — pickers for constrained sets, native date/number inputs, correct mobile keyboards.
-- **One primary submit**, clearly labeled with the outcome verb; disable-with-reason rather than silent failure.
+- **One primary submit**, clearly labeled with the outcome verb; keep it enabled and, if something is missing on
+  press, move focus to that field with the message beside it — never fail silently. Disable only actions that
+  are genuinely unavailable, with the reason shown.
 - **Guard double-submit**; show progress on slow submits.
 
 ## 6. Dangerous & destructive actions

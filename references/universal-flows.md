@@ -41,8 +41,9 @@ in `build-playbook.md` §5; this is the evaluation/quality view — the surfaces
 - [ ] **Right input type** for the data: pickers for constrained sets, native date/number controls, correct
       mobile keyboard (`inputmode`), autocomplete attributes.
 - [ ] **Multi-step** forms show progress, allow back without data loss, and ideally autosave; long forms save drafts.
-- [ ] **Submit** has one clear primary action naming the outcome, disables-with-reason rather than failing
-      silently, guards against double-submit, and shows progress when slow.
+- [ ] **Submit** has one clear primary action naming the outcome, stays enabled and on press moves focus to the
+      missing field with the message beside it (never fails silently; disable only genuinely unavailable actions,
+      with the reason), guards against double-submit, and shows progress when slow.
 - [ ] **No redundant entry** — don't ask for information the user already provided earlier in the same process;
       auto-populate it or offer it as a selectable default (WCAG 2.2 SC 3.3.7). Re-typing the shipping address as
       the billing address is the classic offender.

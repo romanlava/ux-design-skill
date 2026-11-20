@@ -24,8 +24,9 @@ localization & internationalization, and resilience & adverse conditions.
 
 ## 1. Visibility of state
 **Good:** The user always knows where they are, what mode they're in, what the system is doing, and what just
-happened. Current location is marked in nav. Actions produce immediate acknowledgment. Long operations show
-progress. Selections, filters, and unsaved changes are visible. And feedback lands at the user's **focal
+happened — and, on a task screen, what to do next: exactly one next step, with its reason, in every state
+(including empty and error). Current location is marked in nav. Actions produce immediate acknowledgment. Long
+operations show progress. Selections, filters, and unsaved changes are visible. And feedback lands at the user's **focal
 point** (spatial locality — Fitts + Gestalt proximity): confirmation and errors appear where the interaction
 happened, and controls sit next to the thing they act on — Save/Apply beside the edited field or row, not only
 at the far end of the page.
@@ -33,12 +34,17 @@ at the far end of the page.
 confirmation. Active nav item not highlighted. A filtered table that looks identical to an unfiltered one.
 "Saving…" that never resolves to "Saved." Mode changes (edit vs. view) with no visual difference. A global
 toast as the only signal for a local field error. A page-bottom global "Save" as the only commit for a single
-inline edit, forcing the eye and cursor to hunt for the system's reaction elsewhere on the screen.
+inline edit, forcing the eye and cursor to hunt for the system's reaction elsewhere on the screen. A choice
+made at the top of a dialog whose button sits below the fold or in the footer. Several blocks competing to be
+"the next step," or none.
 
 ## 2. Match to the real world
 **Good:** Labels, icons, and ordering follow the user's mental model and vocabulary. Dates, numbers, and units
 are formatted the way the audience expects. Information appears in a natural, logical order.
-**Failures:** Database/engineering jargon leaking into the UI ("null", "entity", "param"). Icons whose meaning
+**Ask about what the person saw, not about the system's state.** "Where is the item now?" with a few answers
+beats a status dropdown; the status follows from the answer.
+**Failures:** Database/engineering jargon leaking into the UI ("null", "entity", "param", enum keys, workflow
+phase names). A status picker on a routine step. Icons whose meaning
 isn't obvious and isn't labeled. Ordering by `created_at` when the user thinks alphabetically. Ambiguous dates
 (03/04 — which is the month?). Mystery-meat navigation.
 
@@ -71,14 +77,18 @@ if the system defines them, since drift often hides in the theme nobody develops
 
 ## 5. Error prevention
 **Good:** The design makes costly mistakes hard *before* they happen. Sensible defaults. Constraints that block
-invalid input (disabled states with a reason, input masks, range limits). Confirmation only for the genuinely
+invalid input (finite answers as buttons, input masks, range limits). Defaults are the *usual* value, computed
+where the system can, never the largest or riskiest. For a submit, prefer an enabled button that, when pressed
+with something missing, moves focus to the missing field with the message beside it; disable only actions that
+are genuinely unavailable (permissions, locked records), and then show the reason. Confirmation only for the genuinely
 destructive, and ideally reversibility instead. Forgiving formats. Guardrails on bulk and irreversible actions.
 *(The manufacturing name for this is **poka-yoke** — Shingo's mistake-proofing: constrain the system so the
 invalid state cannot be entered at all. Where the system already knows a value is invalid, a picker, mask, or
 inline check beats letting the user submit and fail.)*
 **Failures:** A "Delete account" button one pixel from "Save." Free-text where a picker belongs. No guard on a
 destructive bulk action. Defaults that cause harm if left unchanged. Confirmation dialogs so frequent users
-click through them blind ("Are you sure?" fatigue).
+click through them blind ("Are you sure?" fatigue). A greyed-out submit with no hint of what is missing. A
+default of "pay the whole balance" where the agreed amount was a fraction.
 
 ## 6. Recognition over recall
 **Good:** Options, commands, and previously entered data are visible or easily retrievable. The user recognizes
@@ -90,17 +100,24 @@ two steps ago. Forcing memorization of syntax with no examples.
 ## 7. Flexibility & efficiency
 **Good:** Novices complete tasks via the obvious path; experts get accelerators — keyboard shortcuts, bulk
 actions, saved views/filters, templates, sensible re-use of prior input. The interface scales from first use to
-thousandth use.
+thousandth use. Daily operators can answer frequent questions from the keyboard; no single-key irreversible
+action exists without undo or confirmation.
 **Failures:** No keyboard support in a tool people live in all day. No bulk action where users routinely act on
 many items. Re-entering the same filters every session. No way to save or share a configured view. Power users
 forced through novice-paced flows.
 
 ## 8. Aesthetic & minimalist focus
 **Good:** Every element earns its place. The primary action is unmistakable. Visual hierarchy guides the eye to
-what matters. Secondary information is present but subordinate. Whitespace is used deliberately.
+what matters. Secondary information is present but subordinate — quieter **by size and place**, not by
+transparency, and never hidden from the step that needs it; only methodology, history, and full tables go behind
+one disclosure per area. Each number appears once (per meaning). Colour and alarms mark only deviations that
+have an action. Whitespace is used deliberately.
 **Failures:** Five competing "primary" buttons. Walls of equal-weight text. Decorative noise that fights the
-content. Dashboards that show everything and therefore highlight nothing. Hierarchy that doesn't match
-importance. (Note: minimal ≠ sparse — a dense expert tool can be minimalist if every pixel is load-bearing.)
+content. Dashboards that show everything and therefore highlight nothing — the **data dump**: dozens of
+numbers before the first actionable row, the same figure repeated in four blocks. A work list that opens on
+"All" instead of what needs action. Hierarchy that doesn't match importance. The opposite failure too: hiding
+what the step needs behind clicks to look clean (that moves time onto the critical path). For operator screens
+these are counted against budgets — `next-step-and-noise.md` §4–§5. (Note: minimal ≠ sparse — a dense expert tool can be minimalist if every pixel is load-bearing.)
 *(Beware the **aesthetic-usability effect**: people perceive attractive interfaces as more usable than they
 are, which means a polished visual layer can hide real usability problems — and can fool you, the reviewer, too.
 When auditing, judge the interaction on its merits regardless of how good it looks.)*

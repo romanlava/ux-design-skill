@@ -1,16 +1,16 @@
 ---
 name: ux-design
 description: >-
-  Evaluate and improve the usability and user experience of any product, and bake usability in when building one.
-  Goal-first and journey-first: the unit of analysis is the user's goal and the whole journey to it across screens,
-  not isolated UI elements. Use whenever someone wants to audit, review, or critique the UX of an existing product
-  (from a URL, screenshots, or code), evaluate a flow or journey, or design/build an app, dashboard, form, flow, or
-  onboarding that actually works, not just looks good. Triggers: "review my UX", "audit this", "review this flow",
-  "is this usable", "where do users drop off", "make this easier", "accessibility review", "design a
-  dashboard/form/flow", "review my mobile app", "is this OTP/payment flow right". Owns the experience layer
-  (journeys, usability, IA, states, accessibility, content); composes with a visual-design skill where one exists,
-  and covers the visual layer itself otherwise. Reach for it for any interface or flow critique even when the user
-  never says "UX".
+  Evaluate and improve the UX of any product, and bake usability in when building one. Goal-first and
+  journey-first: the unit of analysis is the user's goal and the whole journey to it across screens, not isolated
+  UI elements. Use to audit or critique the UX of an existing product (URL, screenshots, code), evaluate a flow or
+  journey, or design/build an app, dashboard, form, flow, or onboarding that actually works. Triggers: "review my
+  UX", "audit this", "review this flow", "is this usable", "where do users drop off", "make this easier",
+  "accessibility review", "design a dashboard/form/flow", "review my mobile app", "is this OTP/payment flow right".
+  Owns the experience layer (journeys, usability, IA, states, accessibility, content); composes with a
+  visual-design skill where one exists, and covers the visual layer itself otherwise. For operator screens (record
+  cards, work queues), it measures "one clear next step, no noise". Reach for it on any interface or flow critique,
+  even without the word "UX".
 license: MIT
 ---
 
@@ -91,7 +91,8 @@ matter — the missing step, the broken handoff, the loop that never closes — 
 1. **Whose goal?** Name the user's job-to-be-done and confirm this element/step is on the path to it. Never judge a
    thing without the goal above it.
 2. **Where does the journey break?** Look at the step inside its journey, not in isolation — and ask whether the real
-   fix is a *missing concept or step*, not a tweak to what's on screen.
+   fix is a *missing concept or step*, not a tweak to what's on screen. On an operator screen (below), also ask:
+   *is there exactly one next step, and what is the person asked that the system could compute?*
 3. **What does the psychology say?** Which system is the user in (System 1 vs 2), what's the cognitive load, and — if
    this sits near the start or the end — does the peak/end land?
 4. **Is it honest?** Does the fix serve the user's goal, or extract behavior against their interest? The latter is a
@@ -142,21 +143,24 @@ walk flags, not the place you start. (Start with the journey: `references/journe
 summarized here so a quick pass is self-contained; the full operational detail — what to look for, the
 thresholds, the failure patterns — lives in `references/heuristics.md`. Read that file before any serious audit.
 
-1. **Visibility of state** — the system always shows what's happening, what mode you're in, and what it just did.
+1. **Visibility of state** — the system always shows what's happening, what mode you're in, what it just did, and what to do next.
 2. **Match to the real world** — language, icons, and order match the user's mental model, not the database schema.
 3. **User control & freedom** — undo, cancel, back, and clearly marked exits from any state; nothing traps the user.
 4. **Consistency & standards** — the same thing looks and behaves the same way everywhere; platform conventions respected.
 5. **Error prevention** — the design makes the costly mistake hard to make (guards, confirmations, constraints, good defaults).
 6. **Recognition over recall** — options are visible; the user is never asked to remember something from a previous screen.
 7. **Flexibility & efficiency** — novices can complete tasks; experts get accelerators (shortcuts, bulk, saved state).
-8. **Aesthetic & minimalist focus** — every element earns its place; signal isn't drowned by noise.
+8. **Aesthetic & minimalist focus** — every element earns its place; signal isn't drowned by noise; reference goes quiet by size and place, never hidden from the task.
 9. **Error recovery** — errors are stated in plain language, locate the problem, and offer the fix.
 10. **Help in context** — guidance appears where it's needed; the user shouldn't have to leave to understand.
 11. **All states designed** — empty, loading, partial, error, success, and "too much data" are each handled, not just the happy path.
 12. **Accessible & inclusive** — keyboard operable, focus never obscured, sufficient contrast, real labels, adequate target sizes, touch/drag alternatives, accessible auth, motion-safe, localizable (WCAG 2.2 AA).
 
 Lenses 1–10 are the classic usability heuristics, sharpened. Lenses 11–12 are where most modern interfaces
-actually fail and where checklist-driven reviews fall short — give them disproportionate attention.
+actually fail and where checklist-driven reviews fall short — give them disproportionate attention. On
+**operator screens** — task screens people work through repeatedly: record or case cards, work queues, inboxes,
+triage, field-worker and portal task flows — lenses 1, 2 and 8 are *measured*, not only judged: one next step in
+every state, no internal words, the first screen inside its budget — `references/next-step-and-noise.md`.
 
 **When lenses collide.** The lenses are not all simultaneously maximizable — the real work of design judgment is
 resolving the tension between them, and a review that ignores this reads as naïve. The recurring conflicts:
@@ -204,7 +208,8 @@ you start an audit.
 **Calibrate depth to the request.** A pre-launch audit of a whole product earns the full method and a complete
 report. A quick "is this button placement right?" earns a tight version — but *still* name the goal and the step
 this screen serves before judging it. Don't bludgeon a small question with the full march; don't shortchange a
-real audit; and never skip the goal frame, however small the ask.
+real audit; and never skip the goal frame, however small the ask. On an operator screen the tight version is the
+three checks in `next-step-and-noise.md` §9 — a placement question there is usually a choice-to-action distance.
 
 1. **Frame the goal(s).** Name the user's real jobs-to-be-done — the outcomes they came for, in their terms, not
    the system's ("land more interviews," not "use the analyzer"). A product has 2–4 top jobs; each is a journey.
@@ -223,7 +228,8 @@ real audit; and never skip the goal frame, however small the ask.
    that no single-screen audit can see — dead ends, state/context loss across navigation, redundant re-entry,
    broken handoffs, cross-screen inconsistency, orphaned states, unclear next step, and the **goal-completion gap**
    (does anything actually close the loop on the original intent?). Full method + failure catalog in
-   `references/journey-evaluation.md`. The biggest findings usually surface here.
+   `references/journey-evaluation.md`. The biggest findings usually surface here. On operator screens, count each
+   step as you walk it (`next-step-and-noise.md` §4) so findings land as numbers.
 5. **Zoom into screens (the lenses).** For the steps the walk flagged — or the single screen in scope — go deep:
    (a) **read before you judge** (name each component; flag, don't fault, unseen states — `audit-method.md` §0);
    (b) walk the **twelve lenses** (`heuristics.md`), falsifying each finding before promoting it; (c) check the
@@ -231,10 +237,11 @@ real audit; and never skip the goal frame, however small the ask.
    pack** (router below) for product-specific surfaces.
 6. **Synthesize & prioritize.** Per finding: *what breaks → where (with evidence) → why it matters (tie to the
    goal and to business impact) → the fix → effort*. Severity (blocker/major/minor/cosmetic) × reach. Journey-level
-   findings that stall a goal generally outrank screen-level nits, however polished the nit.
+   findings that stall a goal generally outrank screen-level nits, however polished the nit. On operator screens,
+   also hunt the operator failure catalogue (`next-step-and-noise.md` §7).
 7. **Report.** Use the template in `references/audit-method.md`: lead with journey/goal-level findings, then
-   screen-level, then a prioritized fix list and a short **what's working well**. A clean result is valid — don't
-   pad.
+   screen-level, then a prioritized fix list and a short **what's working well**; for a measured flow, add the
+   before → after metrics table. A clean result is valid — don't pad.
 
 ## Build workflow
 
@@ -254,7 +261,8 @@ isn't there — when the user wants working code.
    data, zero permissions, expired session) up front — not as an afterthought. A screen isn't designed until its
    empty and error states are.
 3. **Information architecture.** Group and label by the user's model; make the primary action obvious on every screen;
-   no dead ends.
+   no dead ends. On an operator screen, lead with a next-step strip computed by one rule that every surface reads,
+   and keep the first screen within budget — `references/next-step-and-noise.md` §3–§5.
 4. **Forms & input.** Minimal fields, smart defaults, inline validation, forgiving formats, clear recovery, never
    lose entered data.
 5. **Guard the dangerous & confirm the destructive.** Make costly mistakes hard; make destructive actions reversible
@@ -294,7 +302,7 @@ no priority.
 
 | The product is… | Load | Signature surfaces |
 |---|---|---|
-| A CRM, marketing SaaS, admin panel, internal tool, operator dashboard (multi-user, data-heavy, integration-rich) | `references/archetype-crm-saas.md` | Data tables, saved views, bulk ops, import/export, RBAC, integrations, reporting, async jobs & audit logs, API keys/webhooks, billing/quotas, operator onboarding, B2B trust, measurement & tracking integrity |
+| A CRM, marketing SaaS, admin panel, internal tool, operator dashboard (multi-user, data-heavy, integration-rich) | `references/archetype-crm-saas.md` + `references/next-step-and-noise.md` for record cards and work queues | Data tables, saved views, bulk ops, import/export, RBAC, integrations, reporting, async jobs & audit logs, API keys/webhooks, billing/quotas, operator onboarding, B2B trust, measurement & tracking integrity |
 | A content / SEO / publishing platform, especially with an automated (LLM) pipeline | `references/archetype-content-seo.md` | Public reading experience, SEO/GEO technical hygiene, content-ops workspace, pipeline observability & cost controls, destructive-action gates, multi-zone integration, editorial governance |
 | A consumer-facing mobile app, PWA, or self-service portal (a rider/driver/customer/member portal — used on personal phones by non-operators) | `references/archetype-mobile-consumer.md` | Thumb-zone ergonomics, platform conventions & gestures, phone/OTP auth, money & status trust surfaces, notifications & deep links as journey steps, low-end device & flaky-network reality, plain language & localization, app lifecycle (permissions, updates, camera capture), the returning-user path |
 | An AI / LLM-powered product (chat, copilot, agent, embedded generation) | `references/archetype-ai-product.md` | Streaming & latency, control over nondeterminism (stop/regenerate/edit), uncertainty & citations, prompt input affordances, feedback loop, cost/limits, AI data & safety, model-failure states |
@@ -365,6 +373,8 @@ job (step 1), let that pick the lead pack, pull secondary surfaces from the othe
 - Is every finding backed by specific evidence and paired with a specific, actionable fix — and did I falsify it before promoting it?
 - Is this the *true* set of issues, not a padded or severity-inflated one? (A clean result is a valid result.)
 - Did I rank journey-level findings above screen-level nits, by impact on the goal?
+- On an operator screen: does every state show exactly one next step, with its reason
+  and consequence — and did I count the flow before and after rather than only judge it?
 - Did I separate defensible principle violations from personal taste?
 - Did I load the right archetype pack (and prioritize correctly for a hybrid) — and did I note what's working, not only what's broken?
 - For any psychological lever (progress loops, framing, defaults, nudges): does it serve the *user's* goal, or extract behavior against their interest? (The latter is a deceptive pattern — flag it.)
