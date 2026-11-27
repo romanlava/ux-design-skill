@@ -15,8 +15,9 @@ The named "laws" here are the foundation (the *why*); `heuristics.md` is their s
 
 ## A. The engine of decisions — System 1 vs System 2 (Kahneman)
 The single most useful idea in UX psychology. The mind runs two modes:
-- **System 1** — fast, automatic, intuitive, emotional, effortless. It handles the large majority of decisions
-  (Kahneman's estimate is ~95%), below awareness, by pattern and association.
+- **System 1** — fast, automatic, intuitive, emotional, effortless. It handles most everyday decisions, below
+  awareness, by pattern and association. (The often-quoted "95%" is not Kahneman's figure and has no study
+  behind it — don't cite it.)
 - **System 2** — slow, deliberate, analytical, effortful — and *lazy*. It only engages when it must, and tires
   quickly.
 
@@ -63,12 +64,17 @@ Each is a lever — and an ethical responsibility (§H):
 ## C. Managing choice — load, options, complexity
 - **Hick's Law.** More options (and more complex ones) → slower, harder decisions. Reduce choices, or stage them
   (progressive disclosure); break a long set into 3–4 at a time.
-- **Miller's Law.** Working memory holds only ~7±2 chunks — really "chunk and reduce." Group and segment;
-  never make the user hold many loose items across steps.
+- **Working-memory limits (Miller → Cowan).** Miller's "7±2" (1956) described immediate memory span; modern
+  research puts working-memory capacity at about **4 chunks** (Cowan 2001), and visual working memory at about 4
+  objects (Luck & Vogel 1997). Chunk and reduce: group and segment, and never make the user hold loose items
+  across steps. The 5–7 cap on menus is a scanning heuristic, not memory capacity.
 - **Tesler's Law (conservation of complexity).** Every system has irreducible complexity; the only question is
   *who absorbs it*. Push it into the product (smart defaults, inference, good structure), not onto the user.
 - **Choice architecture / nudges (Thaler).** The arrangement of options is never neutral, so arrange it to make
-  the choice that serves the user the easy one — ethically (§H).
+  the choice that serves the user the easy one — ethically (§H). **Structure beats persuasion:** changing the
+  decision structure (removing steps, pre-filling, defaults) outperforms changing the description (copy,
+  framing), and average nudge effects at scale are small (~1.4 percentage points across 126 government RCTs,
+  vs ~8.7 in published papers). Fix the flow first; measure every behavioral tweak (`decision-screens.md` §4).
 
 ## D. The glance — perception & attention (Gestalt + attention effects)
 How the eye groups and notices before any reading happens:
@@ -113,9 +119,11 @@ shape, not as the average of its pixels.
   *ending* — not the average. So the emotional high point and especially the **final step of a journey** carry
   disproportionate weight: design the success state, the confirmation, the "you did it" moment with care, and
   fix a janky ending before a mediocre middle. A flow that ends well is remembered well.
-- **Zeigarnik effect.** Unfinished tasks create cognitive tension and stay in memory ("open loops"). Progress
-  indicators, "65% complete," step-of-N, save-and-resume, and a started-but-unfinished state all harness this to
-  help users finish what they began. (Ethics in §H — this is the most easily abused principle here.)
+- **Resumption and endowed progress.** People tend to return to interrupted tasks (Ovsiankina 1928), and
+  progress already credited raises completion (Nunes & Drèze 2006). Progress indicators, step-of-N,
+  save-and-resume, and a visible started-but-unfinished state help users finish what they began — credit only
+  steps genuinely done. (The classic Zeigarnik *memory* advantage for unfinished tasks replicates weakly; don't
+  lean on it. Ethics in §H — this is the most easily abused principle here.)
 - **Goal-gradient effect.** Motivation rises the closer the goal feels → show progress, accelerate cues near the
   end, and consider *endowed progress* (start the user partway, e.g. "2 of 5 done" at signup) so the goal already
   feels within reach.
@@ -147,7 +155,7 @@ Every principle above is dual-use: the same lever that helps a user finish a tas
 them in one that only serves your metrics. This is the line between persuasive design and a deceptive pattern,
 and it is not optional — several deceptive patterns are now unlawful (GDPR, FTC, the EU's deceptive-design rules).
 
-The test to apply to any psychological lever (Zeigarnik loop, loss-aversion framing, a default, a nudge):
+The test to apply to any psychological lever (a progress loop, loss-aversion framing, a default, a nudge):
 **"If the user does what this nudges them toward, are they genuinely better off — or am I extracting behavior
 against their interest for engagement/revenue?"** If it's the latter, it's manipulation, and it's an automatic
 finding in an audit and a hard no in a build. Use this layer to *reduce friction toward the user's own goals*,
@@ -172,10 +180,12 @@ counter them — it's debiasing, not bureaucracy.
 ---
 
 *Sources: Kahneman, "Thinking, Fast and Slow" (System 1/2, peak-end, prospect theory); Tversky & Kahneman
-(heuristics & biases); Zeigarnik (open loops); Yablonski, "Laws of UX" (the heuristics/Gestalt/bias framing);
+(heuristics & biases); Ovsiankina, Nunes & Drèze (resumption, endowed progress); Cowan (working memory);
+DellaVigna & Linos (nudges at scale); Yablonski, "Laws of UX" (the heuristics/Gestalt/bias framing);
 Csikszentmihalyi (flow); Fogg (behavior model); Thaler & Sunstein (choice architecture, endowment); Cialdini,
 "Influence" (social dynamics); Buell & Norton (the labor illusion). A calibration note: these effects are
-directional design guidance, not lab constants — treat the named numbers (~95%, 7±2, ~400ms) as rules of
-thumb, and note that some popular "UX psychology" (ego depletion, strong priming claims) failed replication
-and is deliberately excluded here. This layer is the foundation; apply it through the journey method and the
+directional design guidance, not lab constants — treat the named numbers (~4 chunks, ~400ms) as rules of
+thumb, and note that some popular "UX psychology" failed replication and is deliberately excluded here: ego
+depletion, strong priming claims, "decision fatigue" from the hungry-judges study, the Zeigarnik memory
+advantage, choice overload as a universal law, and headline nudge effect sizes. This layer is the foundation; apply it through the journey method and the
 screen lenses.*

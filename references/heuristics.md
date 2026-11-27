@@ -239,3 +239,7 @@ white-screen?); **optimistic UI with rollback** (show the action as done, but re
 didn't); **low-end device performance** (does scrolling a long list or a heavy animation jank?). This matters
 disproportionately for products with users on cheap devices and weak networks — judge against the real device
 and connection your audience has, not the one you built on.
+
+---
+
+*Decision screens.* Lenses 1, 2, 8 and the cross-cutting content concern meet on every screen where a person chooses or acts: state, next step and consequence; decision-sufficient information; the right form for each piece of data; and structure over persuasion when a step isn't being taken. Method, checks and evidence: `decision-screens.md`.

@@ -91,8 +91,10 @@ matter — the missing step, the broken handoff, the loop that never closes — 
 1. **Whose goal?** Name the user's job-to-be-done and confirm this element/step is on the path to it. Never judge a
    thing without the goal above it.
 2. **Where does the journey break?** Look at the step inside its journey, not in isolation — and ask whether the real
-   fix is a *missing concept or step*, not a tweak to what's on screen. On an operator screen (below), also ask:
-   *is there exactly one next step, and what is the person asked that the system could compute?*
+   fix is a *missing concept or step*, not a tweak to what's on screen. On any decision screen ask: *does it show
+   the state, one next step and its consequence, and exactly the facts the decision needs?*
+   (`references/decision-screens.md`). On an operator screen (below), also ask: *what is the person asked that
+   the system could compute?*
 3. **What does the psychology say?** Which system is the user in (System 1 vs 2), what's the cognitive load, and — if
    this sits near the start or the end — does the peak/end land?
 4. **Is it honest?** Does the fix serve the user's goal, or extract behavior against their interest? The latter is a
@@ -143,14 +145,14 @@ walk flags, not the place you start. (Start with the journey: `references/journe
 summarized here so a quick pass is self-contained; the full operational detail — what to look for, the
 thresholds, the failure patterns — lives in `references/heuristics.md`. Read that file before any serious audit.
 
-1. **Visibility of state** — the system always shows what's happening, what mode you're in, what it just did, and what to do next.
+1. **Visibility of state** — the system always shows what's happening, what mode you're in, what it just did, what to do next, and what that action will change.
 2. **Match to the real world** — language, icons, and order match the user's mental model, not the database schema.
 3. **User control & freedom** — undo, cancel, back, and clearly marked exits from any state; nothing traps the user.
 4. **Consistency & standards** — the same thing looks and behaves the same way everywhere; platform conventions respected.
 5. **Error prevention** — the design makes the costly mistake hard to make (guards, confirmations, constraints, good defaults).
 6. **Recognition over recall** — options are visible; the user is never asked to remember something from a previous screen.
 7. **Flexibility & efficiency** — novices can complete tasks; experts get accelerators (shortcuts, bulk, saved state).
-8. **Aesthetic & minimalist focus** — every element earns its place; signal isn't drowned by noise; reference goes quiet by size and place, never hidden from the task.
+8. **Aesthetic & minimalist focus** — every element earns its place; the facts a decision needs are visible together, each with a comparison, and nothing that changes no decision competes with them; reference goes quiet by size and place, never hidden from the task.
 9. **Error recovery** — errors are stated in plain language, locate the problem, and offer the fix.
 10. **Help in context** — guidance appears where it's needed; the user shouldn't have to leave to understand.
 11. **All states designed** — empty, loading, partial, error, success, and "too much data" are each handled, not just the happy path.
@@ -182,19 +184,23 @@ decides, and remembers, and good *experience* design works with that grain — U
 what happens in the user's head over time. Full operational detail in `references/psychology.md`; the load-bearing
 ideas that must inform both modes:
 
-- **People run on System 1 (Kahneman).** ~95% of decisions are fast, automatic, effortless; System 2 (deliberate
-  thought) is lazy. Design for the glance and the default; force System 2 (friction, confirmation) *only* at the
+- **People run on System 1 (Kahneman).** Most everyday decisions are fast, automatic, effortless; System 2
+  (deliberate thought) is lazy. Design for the glance and the default; force System 2 (friction, confirmation) *only* at the
   cliff edges (delete, pay, send). Because decisions rarely reach System 2, you change behavior by changing the
-  **context** — default, order, friction, prompt timing — not by adding copy.
-- **Cut load; manage choice.** Working memory is tiny (Miller), more options slow decisions (Hick), complexity can
+  **context** — default, order, friction, prompt timing — not by adding copy. Field evidence agrees: doing a step
+  for people changes behavior where telling them the same information does not (`references/decision-screens.md` §4).
+- **Cut load; manage choice.** Working memory holds about four chunks (Cowan), more options slow decisions (Hick), complexity can
   only be moved not erased so absorb it into the product (Tesler).
 - **Experience is remembered as a shape.** People judge it by its **peak and its end** (peak-end rule) — design the
-  ending, fix a bad one first; unfinished tasks (**Zeigarnik**) and nearness to the goal (**goal-gradient**) sustain
-  momentum.
+  ending, fix a bad one first; the pull to resume an interrupted task (**Ovsiankina**), credited progress (**endowed
+  progress**) and nearness to the goal (**goal-gradient**) sustain momentum.
 - **Decisions are social.** Under uncertainty people copy similar others (social proof) and respond to scarcity,
   authority, and reciprocity (Cialdini) — the strongest levers on conversion and trust surfaces, and the most
   abused: every instance must be *true*, or it's a deceptive pattern (fake urgency and fabricated proof are
   auto-findings).
+- **Every screen is a decision.** It shows the state, one next step and that step's consequence, and exactly the
+  facts the decision needs — no fewer, because hidden facts get forgotten, and no more, because extra data lowers
+  accuracy while raising confidence (`references/decision-screens.md`).
 - **The ethical line is not optional.** Every lever is dual-use; the test: *does the nudge leave the user genuinely
   better off, or extract against their interest?* The latter is a deceptive pattern — auto-finding in eval, hard no
   in build, sometimes unlawful.
@@ -233,7 +239,8 @@ three checks in `next-step-and-noise.md` §9 — a placement question there is u
 5. **Zoom into screens (the lenses).** For the steps the walk flagged — or the single screen in scope — go deep:
    (a) **read before you judge** (name each component; flag, don't fault, unseen states — `audit-method.md` §0);
    (b) walk the **twelve lenses** (`heuristics.md`), falsifying each finding before promoting it; (c) check the
-   **universal flows** present (auth/forms/onboarding — `universal-flows.md`) and load the matching **archetype
+   **universal flows** present (auth/forms/onboarding — `universal-flows.md`), run the **decision-screen check**
+   on each screen where the person chooses or acts (`decision-screens.md` §5), and load the matching **archetype
    pack** (router below) for product-specific surfaces.
 6. **Synthesize & prioritize.** Per finding: *what breaks → where (with evidence) → why it matters (tie to the
    goal and to business impact) → the fix → effort*. Severity (blocker/major/minor/cosmetic) × reach. Journey-level
@@ -261,7 +268,8 @@ isn't there — when the user wants working code.
    data, zero permissions, expired session) up front — not as an afterthought. A screen isn't designed until its
    empty and error states are.
 3. **Information architecture.** Group and label by the user's model; make the primary action obvious on every screen;
-   no dead ends. On an operator screen, lead with a next-step strip computed by one rule that every surface reads,
+   no dead ends. For each decision screen, name the decision, show its decision core together with comparisons,
+   label actions by outcome with a consequence line, and pick each data form by task — `references/decision-screens.md`. On an operator screen, lead with a next-step strip computed by one rule that every surface reads,
    and keep the first screen within budget — `references/next-step-and-noise.md` §3–§5.
 4. **Forms & input.** Minimal fields, smart defaults, inline validation, forgiving formats, clear recovery, never
    lose entered data.
@@ -373,8 +381,12 @@ job (step 1), let that pick the lead pack, pull secondary surfaces from the othe
 - Is every finding backed by specific evidence and paired with a specific, actionable fix — and did I falsify it before promoting it?
 - Is this the *true* set of issues, not a padded or severity-inflated one? (A clean result is a valid result.)
 - Did I rank journey-level findings above screen-level nits, by impact on the goal?
+- On every decision screen: are the state, one next step and its consequence visible, and exactly the facts the
+  decision needs — each number with a comparison, each data form chosen by task?
 - On an operator screen: does every state show exactly one next step, with its reason
   and consequence — and did I count the flow before and after rather than only judge it?
+- Where I recommend a behavioral change: did I prefer removing or pre-filling a step over adding persuasion, and
+  say how the effect will be measured?
 - Did I separate defensible principle violations from personal taste?
 - Did I load the right archetype pack (and prioritize correctly for a hybrid) — and did I note what's working, not only what's broken?
 - For any psychological lever (progress loops, framing, defaults, nudges): does it serve the *user's* goal, or extract behavior against their interest? (The latter is a deceptive pattern — flag it.)

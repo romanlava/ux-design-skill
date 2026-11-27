@@ -51,7 +51,7 @@ layer, `psychology.md` §F). So evaluate the whole sequence emotionally:
   (clear success, confirmation, what's next), or does it fizzle, dump the user back to a list, or end on a janky
   step? For people who process items one after another, the ending of each unit is "Next: <item>", not a return
   to the list. A weak ending taints an otherwise good journey; fix it before any mid-journey nit.
-- **Momentum (Zeigarnik & goal-gradient).** Does the journey sustain the pull to finish — visible progress,
+- **Momentum (resumption, endowed progress & goal-gradient).** Does the journey sustain the pull to finish — visible progress,
   step-of-N, saved state so a return is easy, a goal that feels near? Or does it let the user stall with no sense
   of progress or reason to continue? (Honestly — see the ethical test; momentum must serve the user's goal, not
   just retention.)
@@ -141,7 +141,7 @@ build mode — and the move that makes it "the real deal" is naming the missing 
   finish line pulls users through the fixes they were stalling on.
 - *Ethics:* the tailored resume is the artifact the user *made* — let them export it even on the free tier (charge
   for the analysis/fixes, not for holding their own output hostage). An endless improvement loop that never lets
-  the user finish is the manipulative side of Zeigarnik; a real "done" is the honest side.
+  the user finish is the manipulative side of progress loops; a real "done" is the honest side.
 - *Scope to stage:* MVP = the "ready" success state + export + "mark as applied" (small build, huge arc gain). V2 =
   the outcome tracker and per-role exports. Build the ending first; don't over-spec.
 

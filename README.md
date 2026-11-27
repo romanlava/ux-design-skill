@@ -19,6 +19,8 @@ references/
   psychology.md                   ← the psychology layer (Kahneman, biases, ethics)
   universal-flows.md              ← auth, forms, onboarding — the universal three
   build-playbook.md               ← build-mode workflow detail
+  decision-screens.md             ← every decision screen: state / next step / consequence, decision-sufficient
+                                     information, the right data form, structure over persuasion — with evidence
   next-step-and-noise.md          ← operator screens: one next step, no noise — anatomy,
                                      per-step metrics, budgets, audit procedure, failure catalogue
   archetype-crm-saas.md           ← archetype packs: product-specific surfaces
@@ -71,6 +73,18 @@ happen to be installed, it uses them; where they aren't, it does the work itself
 MIT — see [LICENSE](LICENSE).
 
 ## Changelog
+
+- **2026-11-27 — decision screens and evidence hygiene.** New `references/decision-screens.md`: every screen
+  where a person chooses or acts answers state, next step and consequence (Norman's gulfs, feedforward,
+  situation awareness); shows decision-sufficient information — the decision core together, ~4 groups, each
+  number with a comparison and an evaluative label, highlights only for actionable deviations (information
+  overload, confidence–accuracy divergence, working memory, evaluability, alert fatigue); picks sentence,
+  table, number or chart by task (cognitive fit, graphical perception, natural frequencies); and prefers
+  structure over persuasion (field RCTs on simplification, implementation intentions, specific reminders,
+  salience; nudge effects corrected for publication bias). Hooked into the reasoning gate, lenses 1 and 8, both
+  workflows and the quality bar. Corrections: the "95% of decisions are System 1" figure removed (not Kahneman's,
+  no study behind it); Miller's 7±2 replaced by Cowan's ~4 chunks; the Zeigarnik memory effect replaced by
+  Ovsiankina resumption and endowed progress; the excluded-findings list extended.
 
 - **2026-11-19 — next-step and noise method.** New `references/next-step-and-noise.md` for
   task-oriented operator screens (record cards, work queues, field and portal task flows):
